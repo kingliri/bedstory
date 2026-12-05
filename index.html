@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d3b45">
+<title>הסירה על הבטן</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, warm, for a parent at bedtime
+   IDEA: a picture-book page of a small boat on a night sea
+   PICTURE: boat on layered waves; session screen is black on purpose
+   COLOUR/TYPE: deep teal sea, sand, coral shell; Rubik
+   LAYOUT: one column, big start button, dark session */
+:root{--sea:#0d3b45;--sea2:#14525e;--deep:#061a1f;--sand:#f3dcae;--foam:#e8f4f2;--coral:#ff7a59;--dim:#86a9ac}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:var(--sea);color:var(--foam);font:17px/1.55 Rubik,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body.dark{background:#000}
+.screen{display:none;max-width:560px;margin:0 auto;padding:24px 20px 40px}
+.screen.on{display:block}
+h1{font-size:36px;line-height:1.08;margin:6px 0 4px;color:var(--sand)}
+h2{font-size:22px;margin:22px 0 8px;color:var(--sand)}
+p{margin:6px 0}
+.btn{display:block;width:100%;min-height:56px;border:0;border-radius:16px;background:var(--sand);color:#2b2113;font:600 20px Rubik,system-ui,sans-serif;margin-top:18px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--foam);border:1.5px solid var(--dim);font-weight:400;font-size:17px;min-height:48px}
+.btn:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+ol{padding-inline-start:22px;margin:8px 0}li{margin:4px 0}
+.opt{display:flex;gap:12px;align-items:center;min-height:44px;font-size:16px}
+.opt input{width:24px;height:24px;accent-color:var(--coral)}
+.note{font-size:14px;color:var(--dim)}
+.warn{background:#3a1e14;color:#ffd2c4;border-radius:12px;padding:10px 14px;font-size:15px;margin-top:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<section class="screen on" id="setup">
+<style>
+.hero{width:100%;height:auto;display:block;border-radius:20px;margin:6px 0 14px}
+.shells{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+</style>
+<svg class="hero" viewBox="0 0 520 260" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a2a33"/><stop offset="1" stop-color="#1d6470"/></linearGradient>
+    <linearGradient id="w1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a7f8a"/><stop offset="1" stop-color="#0d3b45"/></linearGradient>
+  </defs>
+  <rect width="520" height="260" fill="url(#sky)"/>
+  <circle cx="420" cy="62" r="26" fill="#f3dcae" opacity=".9"/>
+  <circle cx="430" cy="56" r="24" fill="#16505b" opacity=".55"/>
+  <g fill="#e8f4f2" opacity=".7"><circle cx="70" cy="40" r="1.6"/><circle cx="150" cy="70" r="1.2"/><circle cx="260" cy="34" r="1.4"/><circle cx="330" cy="90" r="1"/><circle cx="480" cy="120" r="1.2"/></g>
+  <path d="M440 168 q20 -34 44 -2 z" fill="#2f6b4f"/><path d="M462 140 q6 -30 4 -42 M466 100 q-18 -6 -26 4 M466 100 q16 -10 26 0 M466 100 q-4 -16 -16 -18" stroke="#2f6b4f" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="462" cy="170" rx="60" ry="10" fill="#f3dcae"/>
+  <g class="bob">
+    <path d="M196 158 h110 l-18 26 h-74 z" fill="#ff7a59"/>
+    <path d="M196 158 h110 l-4 6 h-102 z" fill="#ffa184"/>
+    <path d="M251 156 v-86" stroke="#f3dcae" stroke-width="4"/>
+    <path d="M255 76 q46 34 36 76 h-36 z" fill="#e8f4f2"/>
+    <path d="M247 92 q-30 28 -22 60 h22 z" fill="#cfe6e3"/>
+  </g>
+  <path d="M0 178 q40 -16 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 v82 h-560z" fill="url(#w1)" opacity=".95"/>
+  <path d="M0 206 q50 -14 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 v54 h-600z" fill="#0d3b45"/>
+  <path d="M0 236 q60 -10 120 0 t120 0 t120 0 t120 0 t120 0 v24 h-600z" fill="#082b33"/>
+</svg>
+<style>.bob{animation:bob 4.5s ease-in-out infinite;transform-origin:250px 170px}@keyframes bob{50%{transform:translateY(-7px) rotate(-1.5deg)}}</style>
+
+<h1>הסירה על הבטן</h1>
+<p>שלוש דקות של נשימה בעיניים עצומות. הטלפון הוא סירה, הבטן היא הים.</p>
+
+<h2>איך מתחילים</h2>
+<ol>
+  <li>הילד שוכב על הגב, ידיים לצד הגוף.</li>
+  <li>מגבירים ווליום ולוחצים "יוצאים להפלגה".</li>
+  <li>מניחים את הטלפון על הבטן, מעט מעל הפופיק, מסך כלפי מעלה.</li>
+  <li>המסך יהיה שחור. זה בכוונה.</li>
+</ol>
+
+<label class="opt"><input type="checkbox" id="optVoice" checked> קול מקריא בעברית</label>
+<label class="opt"><input type="checkbox" id="optTest"> מצב בדיקה: גרף נשימה ונתונים על המסך</label>
+<p class="note" id="voiceNote">בודק אם יש קול עברי בדפדפן…</p>
+<div class="warn" id="secWarn" hidden>הדף לא נפתח בכתובת מאובטחת (https), ולכן הדפדפן עלול לחסום את חיישן התנועה. במצב כזה הדף יעבור למצב הדמיה: לוחצים על המסך בשאיפה ומרפים בנשיפה.</div>
+
+<button class="btn" id="startBtn">יוצאים להפלגה</button>
+
+<div id="shellBox" hidden>
+  <h2>האוסף</h2>
+  <div class="shells" id="shells"></div>
+</div>
+</section>
+
+<section class="screen" id="sess">
+<style>
+#sess{padding-top:18px}
+.phase{font-size:13px;color:#3d5558}
+.cap{color:#4f6a6d;font-size:15px;margin-top:10px;min-height:48px}
+.cap.big{color:#cfe0de;font-size:24px;line-height:1.4}
+.fig{position:relative;height:200px;margin-top:14px;border:1px solid #1d2b2d;border-radius:12px}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.stats{font-size:13px;color:#7f9a9c;margin-top:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px}
+.stop{position:fixed;bottom:16px;inset-inline-start:16px;background:transparent;border:1px solid #233;color:#3d5558;border-radius:10px;min-height:44px;padding:0 16px;font:15px Rubik,system-ui,sans-serif}
+.simhint{color:#6d8b8e;font-size:15px;margin-top:10px}
+</style>
+<div class="phase" id="phase"></div>
+<div class="cap" id="cap"></div>
+<div class="simhint" id="simHint" hidden>אין חיישן תנועה, אז זה מצב הדמיה: לחיצה ארוכה על המסך היא שאיפה, שחרור הוא נשיפה.</div>
+<div id="testBox" hidden>
+  <div class="fig"><canvas id="cv"></canvas></div>
+  <div class="stats" id="stats"></div>
+</div>
+<button class="stop" id="stopBtn">עצירה</button>
+</section>
+
+<section class="screen" id="end">
+<style>
+.shellBig{width:150px;height:150px;display:block;margin:10px auto}
+table{width:100%;border-collapse:collapse;font-size:16px;margin-top:6px}
+td{padding:8px 0;border-bottom:1px solid #24606b}
+td:last-child{text-align:left;white-space:nowrap}
+</style>
+<svg class="shellBig" id="shellSvg" viewBox="0 0 100 100" aria-hidden="true"></svg>
+<h1 style="text-align:center">צדף חדש לאוסף</h1>
+<p style="text-align:center" id="shellName"></p>
+<h2>להורה: איך זה הלך</h2>
+<table id="sum"></table>
+<p class="note" id="tip"></p>
+<button class="btn" id="againBtn">עוד הפלגה</button>
+<button class="btn ghost" id="homeBtn">חזרה למסך הראשי</button>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const L={
+  place:'שימו את הסירה על הבטן, ותשכבו בנוחות.',
+  calib:'יוצאים להפלגה. הסירה שלכם עומדת על הבטן. תעצמו עיניים, ותנשמו כרגיל. אני רק מקשיב לים.',
+  inhale:'עכשיו נשימה גדולה פנימה...',
+  out:'ולאט לאט החוצה.',
+  aware1:'תרגישו את הסירה. כשאתם נושמים פנימה, היא עולה. כשאתם נושמים החוצה, היא יורדת.',
+  aware2:'אתם הים. אתם מחליטים איך הגלים זזים.',
+  voyage:'רחוק רחוק יש אי קטן. כדי להגיע אליו, הסירה צריכה רוח. את הרוח עושים עם נשימה גדולה ואיטית. תמלאו את הבטן כמו בלון, ותוציאו לאט, כמו לנשוף על נר בלי לכבות אותו.',
+  good:['יופי. המפרש מתמלא. הסירה זזה.','','אני שומע שחפים. הם עפים ליד הסירה.','עוד נשימה גדולה... ולאט החוצה.','כבר רואים את האי. חול צהוב, ועץ דקל אחד.'],
+  fast:'הסירה מחכה. הרוח מחכה לנשימה גדולה. אין לחץ.',
+  moved:'הסירה נטלטלה. נחכה שהים יירגע.',
+  calm:'יופי, הים שקט. ממשיכים.',
+  island:'הסירה נוגעת בחול. הגענו. עכשיו לא צריך לעשות כלום. רק לשכב, ולשמוע את הגלים.',
+  shell:'על החוף מחכה לכם צדף. תחשבו איזה צבע יש לצדף שלכם.',
+  wake:'עכשיו אפשר להזיז את האצבעות, ולפקוח עיניים לאט.'
+};
+const PH={place:'הנחת הסירה',calib:'מקשיב לים',sign:'נשימה גדולה',aware:'היכרות עם הים',voyage:'הפלגה לאי',island:'על האי',end:'סיום'};
+const SHELLS=[['#ff7a59','כתום שקיעה'],['#f6c6d0','ורוד פנינה'],['#9fd8cf','ירוק ים'],['#f3dcae','חול זהוב'],['#b9a7f2','סגול לילה'],['#7fc4ff','כחול גל']];
+
+/* ---------- audio ---------- */
+let ac,master,oceanGain,noiseBuf;
+function initAudio(){
+  if(ac){ac.resume();return}
+  ac=new (window.AudioContext||window.webkitAudioContext)();
+  master=ac.createGain();master.gain.value=.9;master.connect(ac.destination);
+  const len=ac.sampleRate*4;noiseBuf=ac.createBuffer(1,len,ac.sampleRate);
+  const d=noiseBuf.getChannelData(0);let b=0;
+  for(let i=0;i<len;i++){b=(b+.02*(Math.random()*2-1))/1.02;d[i]=b*3.5}
+  const src=ac.createBufferSource();src.buffer=noiseBuf;src.loop=true;
+  const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=650;
+  oceanGain=ac.createGain();oceanGain.gain.value=0;
+  src.connect(lp).connect(oceanGain).connect(master);src.start();
+}
+function setOcean(v){if(oceanGain)oceanGain.gain.setTargetAtTime(v,ac.currentTime,.18)}
+function wind(){
+  const t=ac.currentTime,src=ac.createBufferSource();src.buffer=noiseBuf;src.loop=true;
+  const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.setValueAtTime(500,t);bp.frequency.linearRampToValueAtTime(1100,t+1.4);bp.frequency.linearRampToValueAtTime(600,t+3.6);bp.Q.value=.7;
+  const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5,t+1.3);g.gain.linearRampToValueAtTime(0,t+3.8);
+  src.connect(bp).connect(g).connect(master);src.start(t);src.stop(t+4);
+}
+function gull(){
+  [0,.55].forEach(off=>{const t=ac.currentTime+off,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';
+    o.frequency.setValueAtTime(1700,t);o.frequency.exponentialRampToValueAtTime(1150,t+.38);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.05);g.gain.exponentialRampToValueAtTime(.001,t+.42);
+    o.connect(g).connect(master);o.start(t);o.stop(t+.45)});
+}
+function chime(notes){
+  notes.forEach((f,i)=>{const t=ac.currentTime+i*.32,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+1.8);
+    o.connect(g).connect(master);o.start(t);o.stop(t+1.9)});
+}
+
+/* ---------- voice ---------- */
+let heVoice=null,voiceOn=true,speaking=false;
+function pickVoice(){
+  const vs=window.speechSynthesis?speechSynthesis.getVoices():[];
+  heVoice=vs.find(v=>/^(he|iw)/i.test(v.lang))||null;
+  $('voiceNote').textContent=heVoice?'נמצא קול עברי: '+heVoice.name+'.':'לא נמצא קול עברי בדפדפן. אפשר לכבות את הקול המקריא ולהקריא בעצמך את הטקסט שיופיע על המסך.';
+}
+if(window.speechSynthesis){pickVoice();speechSynthesis.addEventListener('voiceschanged',pickVoice)}else pickVoice();
+function caption(t){const c=$('cap');c.textContent=t;c.classList.toggle('big',!(voiceOn&&heVoice))}
+function say(t){
+  if(!t)return Promise.resolve();
+  caption(t);
+  if(!(voiceOn&&heVoice))return sleep(1500+t.length*75);
+  return new Promise(res=>{
+    const u=new SpeechSynthesisUtterance(t);u.voice=heVoice;u.lang=heVoice.lang;u.rate=.8;u.pitch=1.05;
+    let done=false;const fin=()=>{if(done)return;done=true;speaking=false;if(master)master.gain.setTargetAtTime(.9,ac.currentTime,.3);res()};
+    u.onend=fin;u.onerror=fin;setTimeout(fin,4000+t.length*160);
+    speaking=true;if(master)master.gain.setTargetAtTime(.4,ac.currentTime,.2);
+    speechSynthesis.speak(u);
+  });
+}
+
+/* ---------- sensing ---------- */
+let gf=null,gs=null,gRef=null,lastT=0,lastEvt=0,axis=null,sign=1,calibD=[],sHist=[],marks=[];
+let motionLvl=0,moving=false,lastMoveT=-99,curS=0,p10=0,range=.02,h=.006,nS=0;
+let phase='idle',running=false,simMode=false,simVal=0,simHold=false;
+const FLOOR=.015;
+let dst='fall',ext={v:Infinity,t:0},lastTrough=null,lastPeak=null;
+let log=[],bq=[];
+const now=()=>performance.now()/1000;
+
+function resetDetector(){dst='fall';ext={v:Infinity,t:0};lastTrough=null;lastPeak=null}
+function onMotion(e){
+  const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;
+  process(now(),[a.x,a.y,a.z]);
+}
+function process(t,g){
+  lastEvt=t;
+  if(!gf){gf=g.slice();gs=g.slice();lastT=t;return}
+  const dt=Math.min(.2,Math.max(.001,t-lastT));lastT=t;
+  const af=1-Math.exp(-dt/.25),as=1-Math.exp(-dt/(axis?10:4));
+  let jerk=0;
+  for(let i=0;i<3;i++){jerk+=(g[i]-gf[i])**2;gf[i]+=af*(g[i]-gf[i]);gs[i]+=as*(gf[i]-gs[i])}
+  motionLvl+=(1-Math.exp(-dt/.4))*(Math.sqrt(jerk)-motionLvl);
+  const d=[gf[0]-gs[0],gf[1]-gs[1],gf[2]-gs[2]];
+  if(phase==='calib'){calibD.push(d)}
+  if(!axis||simMode)return;
+  let ang=0;
+  if(gRef){const dot=gf[0]*gRef[0]+gf[1]*gRef[1]+gf[2]*gRef[2];ang=Math.acos(Math.max(-1,Math.min(1,dot/(Math.hypot(...gf)*Math.hypot(...gRef)))))*180/Math.PI}
+  if(motionLvl>.6||ang>35){if(!moving)lastMoveT=t;moving=true;lastMoveT=t}else if(t-lastMoveT>3)moving=false;
+  feed(t,(d[0]*axis[0]+d[1]*axis[1]+d[2]*axis[2])*sign);
+}
+function feed(t,s){
+  curS=s;sHist.push({t,s});
+  while(sHist.length&&sHist[0].t<t-25)sHist.shift();
+  while(marks.length&&marks[0].t<t-25)marks.shift();
+  if(axis&&t-lastMoveT>1.5)detect(t,s);
+}
+function detect(t,s){
+  if(dst==='fall'){
+    if(s<ext.v)ext={v:s,t};
+    else if(s>ext.v+h){
+      const tr=ext.t,trV=ext.v;
+      if(lastTrough!=null&&lastPeak&&lastPeak.t>lastTrough)onBreath({start:lastTrough,peak:lastPeak.t,end:tr,amp:lastPeak.v-trV});
+      lastTrough=tr;marks.push({t:tr,k:'t'});dst='rise';ext={v:s,t};
+    }
+  }else{
+    if(s>ext.v)ext={v:s,t};
+    else if(s<ext.v-h){lastPeak={t:ext.t,v:ext.v};marks.push({t:ext.t,k:'p'});dst='fall';ext={v:s,t}}
+  }
+}
+function onBreath(b){
+  const cyc=b.end-b.start;if(cyc<1.2||cyc>15)return;
+  const r={...b,cyc,phase};log.push(r);if(phase==='voyage')bq.push(r);
+}
+function pca(D){
+  const n=D.length;if(n<30)return [0,1,0];
+  const m=[0,0,0];D.forEach(d=>{for(let i=0;i<3;i++)m[i]+=d[i]/n});
+  const C=[[0,0,0],[0,0,0],[0,0,0]];
+  D.forEach(d=>{for(let i=0;i<3;i++)for(let j=0;j<3;j++)C[i][j]+=(d[i]-m[i])*(d[j]-m[j])});
+  let v=[.3,.6,.74];
+  for(let k=0;k<50;k++){const w=[0,1,2].map(i=>C[i][0]*v[0]+C[i][1]*v[1]+C[i][2]*v[2]);const l=Math.hypot(...w)||1;v=w.map(x=>x/l)}
+  return v;
+}
+window.addEventListener('devicemotion',onMotion);
+
+/* ---------- loop: levels, ocean, sim, test view ---------- */
+let lastStat=0,lastFrame=now();
+function tick(){
+  const t=now(),dt=Math.min(.1,t-lastFrame);lastFrame=t;
+  if(running&&simMode){simVal+=((simHold?1:0)-simVal)*(1-Math.exp(-dt/.7));feed(t,simVal*.1+(Math.random()-.5)*.002)}
+  if(t-lastStat>.4&&sHist.length>20){
+    lastStat=t;const v=sHist.filter(p=>p.t>t-15).map(p=>p.s).sort((a,b)=>a-b);
+    p10=v[Math.floor(v.length*.1)];range=Math.max(v[Math.floor(v.length*.9)]-p10,FLOOR);h=.3*range;
+  }
+  const n=Math.max(0,Math.min(1,(curS-p10)/range));nS+=(n-nS)*(1-Math.exp(-dt/.25));
+  if(running){
+    let lvl=.14;
+    if(phase==='aware'||phase==='voyage'||phase==='sign')lvl=moving?.05:.1+.55*nS;
+    else if(phase==='island')lvl=.06+.3*nS;
+    else if(phase==='end')lvl=.04;
+    setOcean(lvl);
+    if(!$('testBox').hidden)drawTest(t);
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+let T=3.5,baseline=3.5,goodN=0,fastN=0,moves=0;
+function drawTest(t){
+  const cv=$('cv'),dpr=window.devicePixelRatio||1,W=cv.clientWidth*dpr,H=cv.clientHeight*dpr;
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  const c=cv.getContext('2d');c.clearRect(0,0,W,H);
+  const x=tt=>W-(t-tt)/20*W,y=s=>H-((s-p10)/range*.6+.2)*H;
+  c.strokeStyle='#1d3a3e';c.lineWidth=1;[0,1].forEach(k=>{c.beginPath();c.moveTo(0,y(p10+k*range));c.lineTo(W,y(p10+k*range));c.stroke()});
+  c.strokeStyle=moving?'#ff7a59':'#9fd8cf';c.lineWidth=2*dpr;c.beginPath();
+  sHist.forEach((p,i)=>{if(p.t<t-20)return;i?c.lineTo(x(p.t),y(p.s)):c.moveTo(x(p.t),y(p.s))});c.stroke();
+  marks.forEach(m=>{if(m.t<t-20)return;const pt=sHist.find(p=>p.t>=m.t);if(!pt)return;c.fillStyle=m.k==='p'?'#f3dcae':'#7fc4ff';c.beginPath();c.arc(x(m.t),y(pt.s),4*dpr,0,7);c.fill()});
+  const last=log[log.length-1];
+  $('stats').innerHTML=[
+    ['שלב',PH[phase]||''],['מצב',simMode?'הדמיה':moving?'תזוזה':'יציב'],
+    ['טווח אות',range.toFixed(3)],['סף',h.toFixed(3)],
+    ['נשימות שזוהו',log.length],['נשימה אחרונה',last?last.cyc.toFixed(1)+' שנ׳':'אין'],
+    ['יעד',T.toFixed(1)+' שנ׳'],['נשימות טובות',goodN+' מתוך 6']
+  ].map(([a,b])=>'<span>'+a+': '+b+'</span>').join('');
+}
+
+/* ---------- session flow ---------- */
+let wake=null;
+async function lockScreen(){try{wake=await navigator.wakeLock.request('screen')}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(running&&document.visibilityState==='visible')lockScreen()});
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));document.body.classList.toggle('dark',id==='sess')}
+function setPhase(p){phase=p;$('phase').textContent=PH[p]||''}
+const alive=()=>running;
+function median(a){if(!a.length)return null;const s=[...a].sort((x,y)=>x-y);return s[Math.floor(s.length/2)]}
+
+async function run(first){
+  await first;if(!alive())return;
+  await sleep(3500);if(!alive())return;
+  if(!lastEvt||now()-lastEvt>2){simMode=true;axis=[1,0,0];$('simHint').hidden=false}
+  setPhase('calib');calibD=[];
+  await say(L.calib);await sleep(7000);if(!alive())return;
+  if(!simMode){axis=pca(calibD);gRef=gf.slice();await sleep(1500)}
+  setPhase('sign');resetDetector();
+  const s0=curS,w0=now();let ext0=0;
+  const watch=setInterval(()=>{if(Math.abs(curS-s0)>Math.abs(ext0))ext0=curS-s0},50);
+  await say(L.inhale);await sleep(2200);clearInterval(watch);
+  if(!simMode&&Math.abs(ext0)>.004&&ext0<0){sign=-1;sHist.forEach(p=>p.s=-p.s);curS=-curS;resetDetector()}
+  await say(L.out);await sleep(2500);if(!alive())return;
+  setPhase('aware');
+  await say(L.aware1);await sleep(5000);if(!alive())return;
+  await say(L.aware2);await sleep(8000);if(!alive())return;
+  baseline=median(log.map(b=>b.cyc))||3.5;
+  T=Math.min(6,Math.max(2.8,baseline*1.15));const maxT=Math.min(7.5,Math.max(4,baseline*1.8));
+  setPhase('voyage');bq=[];
+  await say(L.voyage);
+  const v0=now();let lastHint=now(),wasMoving=false;
+  while(alive()&&goodN<6&&now()-v0<150){
+    await sleep(200);
+    if(moving&&!simMode){
+      if(!wasMoving){wasMoving=true;moves++;await say(L.moved)}
+      continue;
+    }
+    if(wasMoving){wasMoving=false;bq=[];await say(L.calm);continue}
+    const b=bq.shift();if(!b)continue;
+    if(b.cyc>=T*.85){
+      goodN++;fastN=0;wind();T=Math.min(maxT,T+.3);
+      if(goodN===3)setTimeout(gull,1200);
+      if(goodN<6&&!speaking)await say(L.good[goodN-1]);
+    }else{
+      fastN++;
+      if(fastN>=2&&now()-lastHint>15&&!speaking){lastHint=now();fastN=0;await say(L.fast)}
+    }
+  }
+  if(!alive())return;
+  setPhase('island');chime([523,659,784]);
+  await say(L.island);await sleep(20000);if(!alive())return;
+  setPhase('end');
+  await say(L.shell);await sleep(4000);if(!alive())return;
+  await say(L.wake);
+  try{navigator.vibrate&&navigator.vibrate([120,80,120])}catch(e){}
+  chime([784,988]);await sleep(1500);if(!alive())return;
+  finish(v0);
+}
+
+function finish(v0){
+  running=false;setOcean(0);
+  try{wake&&wake.release()}catch(e){}
+  const pick=SHELLS[Math.floor(Math.random()*SHELLS.length)];
+  let col=[];try{col=JSON.parse(localStorage.getItem('boatShells')||'[]');col.push(pick[0]);localStorage.setItem('boatShells',JSON.stringify(col))}catch(e){}
+  $('shellSvg').innerHTML=shellSvg(pick[0]);$('shellName').textContent='צדף בצבע '+pick[1]+'.';
+  const vb=log.filter(b=>b.phase==='voyage'),lastCyc=vb.slice(-3).map(b=>b.cyc);
+  const avgLast=lastCyc.length?(lastCyc.reduce((a,b)=>a+b,0)/lastCyc.length):null;
+  const rows=[['נשימות שזוהו',log.length],['נשימות איטיות שהזיזו את הסירה',goodN+' מתוך 6'],
+    ['קצב בהתחלה',baseline.toFixed(1)+' שניות לנשימה'],['קצב בסוף ההפלגה',avgLast?avgLast.toFixed(1)+' שניות לנשימה':'לא נמדד'],
+    ['פעמים שהסירה נטלטלה',moves],['זמן ההפלגה',Math.round(now()-v0)+' שניות']];
+  $('sum').innerHTML=rows.map(([a,b])=>'<tr><td>'+a+'</td><td>'+b+'</td></tr>').join('');
+  $('tip').textContent=simMode?'זו הייתה הדמיה בלי חיישן. כדי לבדוק זיהוי אמיתי צריך לפתוח את הדף בטלפון בכתובת https.':
+    vb.length<5?'הזיהוי היה חלש. נסו שהילד ישכב בלי לזוז, הטלפון מונח מעט מעל הפופיק, ובפעם הבאה הפעילו מצב בדיקה כדי לראות את הגרף.':
+    goodN>=6?'הסירה הגיעה לאי בזכות נשימות איטיות. שווה לבדוק מחר אם מבקשים לעשות את זה שוב.':'הסירה הגיעה לאי לפי זמן. זה בסדר גמור: אין כישלון בהפלגה.';
+  renderShells();show('end');
+}
+function shellSvg(c){
+  return '<path d="M50 88 L14 40 Q50 4 86 40 Z" fill="'+c+'"/>'+
+    [24,37,50,63,76].map(x=>'<path d="M50 86 L'+x+' '+(x===50?14:x<50?30-(50-x)/3:30-(x-50)/3)+'" stroke="#00000033" stroke-width="2.2" fill="none"/>').join('')+
+    '<path d="M38 88 h24 l-4 8 h-16 z" fill="'+c+'"/>';
+}
+function renderShells(){
+  let col=[];try{col=JSON.parse(localStorage.getItem('boatShells')||'[]')}catch(e){}
+  $('shellBox').hidden=!col.length;
+  $('shells').innerHTML=col.slice(-40).map(c=>'<svg width="34" height="34" viewBox="0 0 100 100">'+shellSvg(c)+'</svg>').join('');
+}
+
+function start(){
+  voiceOn=$('optVoice').checked;$('testBox').hidden=!$('optTest').checked;
+  initAudio();
+  gf=gs=gRef=null;axis=null;sign=1;calibD=[];sHist=[];marks=[];log=[];bq=[];lastEvt=0;moving=false;lastMoveT=-99;
+  simMode=false;simVal=0;$('simHint').hidden=true;goodN=0;fastN=0;moves=0;T=3.5;baseline=3.5;resetDetector();
+  running=true;show('sess');setPhase('place');
+  const first=say(L.place);
+  try{if(window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission==='function')DeviceMotionEvent.requestPermission().catch(()=>{})}catch(e){}
+  lockScreen();
+  run(first);
+}
+function stop(){running=false;try{speechSynthesis.cancel()}catch(e){}setOcean(0);try{wake&&wake.release()}catch(e){}renderShells();show('setup')}
+
+$('startBtn').addEventListener('click',start);
+$('againBtn').addEventListener('click',start);
+$('homeBtn').addEventListener('click',()=>{renderShells();show('setup')});
+$('stopBtn').addEventListener('click',stop);
+const sess=$('sess');
+sess.addEventListener('pointerdown',e=>{if(e.target.id!=='stopBtn')simHold=true});
+['pointerup','pointercancel','pointerleave'].forEach(ev=>sess.addEventListener(ev,()=>simHold=false));
+if(!window.isSecureContext)$('secWarn').hidden=false;
+renderShells();
+}
+</script>
+</body>
+</html>
