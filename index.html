@@ -65,25 +65,50 @@ ol{padding-inline-start:22px;margin:8px 0}li{margin:4px 0}
 <style>.bob{animation:bob 4.5s ease-in-out infinite;transform-origin:250px 170px}@keyframes bob{50%{transform:translateY(-7px) rotate(-1.5deg)}}</style>
 
 <h1>הסירה על הבטן</h1>
-<p>שלוש דקות של נשימה בעיניים עצומות. הטלפון הוא סירה, הבטן היא הים.</p>
+<p>שלוש דקות של נשימה בעיניים עצומות. הטלפון הוא הסירה, והבטן היא הים.</p>
 
 <h2>איך מתחילים</h2>
 <ol>
   <li>הילד שוכב על הגב, ידיים לצד הגוף.</li>
-  <li>מגבירים ווליום ולוחצים "יוצאים להפלגה".</li>
-  <li>מניחים את הטלפון על הבטן, מעט מעל הפופיק, מסך כלפי מעלה.</li>
+  <li>מגבירים את הווליום ולוחצים "יוצאים להפלגה".</li>
+  <li>מניחים את הטלפון על הבטן, מעט מעל הפופיק, כשהמסך כלפי מעלה.</li>
   <li>המסך יהיה שחור. זה בכוונה.</li>
 </ol>
 
+<style>
+.field{display:block;margin:14px 0 4px;font-size:16px}
+.field input[type=text]{display:block;width:100%;margin-top:6px;min-height:48px;border-radius:12px;border:1.5px solid var(--dim);background:#0a2e36;color:var(--foam);font:17px Rubik,system-ui,sans-serif;padding:0 14px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.seg label{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;border:1.5px solid var(--dim);cursor:pointer;font-size:16px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:var(--sand);color:#2b2113;border-color:var(--sand);font-weight:600}
+.seg label:has(input:focus-visible){outline:3px solid var(--coral);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--coral);margin-top:8px;height:32px}
+</style>
+<label class="field" for="optName">שם הילד (לא חובה)
+  <input type="text" id="optName" maxlength="20" autocomplete="off" placeholder="למשל: נועה">
+</label>
+<div class="field">למי ההפלגה?
+  <div class="seg" role="radiogroup">
+    <label><input type="radio" name="form" value="m" checked> בן</label>
+    <label><input type="radio" name="form" value="f"> בת</label>
+    <label><input type="radio" name="form" value="p"> כמה ילדים</label>
+  </div>
+</div>
+<label class="field" for="optVol">עוצמת הגלים
+  <input type="range" id="optVol" min="0.5" max="2" step="0.1" value="1.3">
+</label>
 <label class="opt"><input type="checkbox" id="optVoice" checked> קול מקריא בעברית</label>
 <label class="opt"><input type="checkbox" id="optTest"> מצב בדיקה: גרף נשימה ונתונים על המסך</label>
 <p class="note" id="voiceNote">בודק אם יש קול עברי בדפדפן…</p>
+<p class="note">באייפון: אם לא שומעים גלים, כדאי לבדוק שמתג השקט בצד הטלפון כבוי.</p>
 <div class="warn" id="secWarn" hidden>הדף לא נפתח בכתובת מאובטחת (https), ולכן הדפדפן עלול לחסום את חיישן התנועה. במצב כזה הדף יעבור למצב הדמיה: לוחצים על המסך בשאיפה ומרפים בנשיפה.</div>
 
 <button class="btn" id="startBtn">יוצאים להפלגה</button>
 
 <div id="shellBox" hidden>
-  <h2>האוסף</h2>
+  <h2>אוצרות מההפלגות</h2>
+  <p class="note" id="voyCount"></p>
   <div class="shells" id="shells"></div>
 </div>
 </section>
@@ -118,7 +143,7 @@ td{padding:8px 0;border-bottom:1px solid #24606b}
 td:last-child{text-align:left;white-space:nowrap}
 </style>
 <svg class="shellBig" id="shellSvg" viewBox="0 0 100 100" aria-hidden="true"></svg>
-<h1 style="text-align:center">צדף חדש לאוסף</h1>
+<h1 style="text-align:center" id="endTitle">אוצר חדש לאוסף</h1>
 <p style="text-align:center" id="shellName"></p>
 <h2>להורה: איך זה הלך</h2>
 <table id="sum"></table>
@@ -131,40 +156,101 @@ td:last-child{text-align:left;white-space:nowrap}
 {
 const $=id=>document.getElementById(id);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const L={
-  place:'שימו את הסירה על הבטן, ותשכבו בנוחות.',
-  calib:'יוצאים להפלגה. הסירה שלכם עומדת על הבטן. תעצמו עיניים, ותנשמו כרגיל. אני רק מקשיב לים.',
-  inhale:'עכשיו נשימה גדולה פנימה...',
-  out:'ולאט לאט החוצה.',
-  aware1:'תרגישו את הסירה. כשאתם נושמים פנימה, היא עולה. כשאתם נושמים החוצה, היא יורדת.',
-  aware2:'אתם הים. אתם מחליטים איך הגלים זזים.',
-  voyage:'רחוק רחוק יש אי קטן. כדי להגיע אליו, הסירה צריכה רוח. את הרוח עושים עם נשימה גדולה ואיטית. תמלאו את הבטן כמו בלון, ותוציאו לאט, כמו לנשוף על נר בלי לכבות אותו.',
-  good:['יופי. המפרש מתמלא. הסירה זזה.','','אני שומע שחפים. הם עפים ליד הסירה.','עוד נשימה גדולה... ולאט החוצה.','כבר רואים את האי. חול צהוב, ועץ דקל אחד.'],
-  fast:'הסירה מחכה. הרוח מחכה לנשימה גדולה. אין לחץ.',
-  moved:'הסירה נטלטלה. נחכה שהים יירגע.',
-  calm:'יופי, הים שקט. ממשיכים.',
-  island:'הסירה נוגעת בחול. הגענו. עכשיו לא צריך לעשות כלום. רק לשכב, ולשמוע את הגלים.',
-  shell:'על החוף מחכה לכם צדף. תחשבו איזה צבע יש לצדף שלכם.',
-  wake:'עכשיו אפשר להזיז את האצבעות, ולפקוח עיניים לאט.'
-};
+/* lines: m = boy, f = girl, p = several children */
+let form='m',kid='';
+const G=(m,f,p)=>({m,f,p})[form];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let L={},encounters=[],island='';
+const ISLANDS=['אי קטן עם עץ דקל אחד','אי עם מגדלור לבן','אי עם מערה מסתורית','אי עם מפל מים קטן','אי עם חוף של חול זהוב'];
+const ENC=[
+  {line:'דולפין קפץ מהמים, והוא שוחה ליד הסירה.',snd:()=>dolphin()},
+  {line:'שחפים עפים מעל המפרש.',snd:()=>gull()},
+  {line:'רחוק רחוק, לוויתן גדול שר שיר.',snd:()=>whale()},
+  {line:'צב ים זקן מרים את הראש ומחייך.',snd:()=>bubbles()},
+  {line:'להקת דגים כסופים קופצת מעל הגלים.',snd:()=>splashes()},
+  {line:'כוכב נופל עובר בשמיים, מעל הסירה.',snd:()=>chime([1319,1568,2093])}
+];
+function buildLines(){
+  const nm=kid?kid+', ':'';
+  island=ISLANDS[Math.floor(Math.random()*ISLANDS.length)];
+  encounters=shuffle(ENC).slice(0,3);
+  L={
+    place:'מניחים את הסירה על הבטן, ונשכבים בנוחות.',
+    calib:nm+'יוצאים להפלגה. '+G('הסירה שלך עומדת על הבטן. תעצום עיניים, ותנשום כרגיל.','הסירה שלך עומדת על הבטן. תעצמי עיניים, ותנשמי כרגיל.','הסירה שלכם עומדת על הבטן. תעצמו עיניים, ותנשמו כרגיל.')+' אני רק מקשיב לים.',
+    inhale:G('עכשיו קח נשימה גדולה פנימה...','עכשיו קחי נשימה גדולה פנימה...','עכשיו קחו נשימה גדולה פנימה...'),
+    out:G('ועכשיו תוציא את האוויר, לאט לאט.','ועכשיו תוציאי את האוויר, לאט לאט.','ועכשיו תוציאו את האוויר, לאט לאט.'),
+    aware1:G('תרגיש את הסירה. כשאתה נושם פנימה, היא עולה. כשאתה נושם החוצה, היא יורדת.','תרגישי את הסירה. כשאת נושמת פנימה, היא עולה. כשאת נושמת החוצה, היא יורדת.','תרגישו את הסירה. כשאתם נושמים פנימה, היא עולה. כשאתם נושמים החוצה, היא יורדת.'),
+    aware2:G('אתה הים. אתה מחליט איך הגלים זזים.','את הים. את מחליטה איך הגלים זזים.','אתם הים. אתם מחליטים איך הגלים זזים.'),
+    voyage:'רחוק רחוק יש '+island+'. כדי להגיע אליו, הסירה צריכה רוח. את הרוח עושים עם נשימה גדולה ואיטית. '+G('תמלא את הבטן כמו בלון, ותוציא את האוויר לאט,','תמלאי את הבטן כמו בלון, ותוציאי את האוויר לאט,','תמלאו את הבטן כמו בלון, ותוציאו את האוויר לאט,')+' כמו שנושפים על נר בלי לכבות אותו.',
+    good1:(kid?'יופי, '+kid+'.':'יופי.')+' המפרש מתמלא, והסירה זזה.',
+    sight:'כבר רואים את האי. '+island.replace(/^אי /,'זה אי ')+'.',
+    fast:'הסירה מחכה. הרוח מחכה לנשימה גדולה. אין לחץ.',
+    moved:'הסירה נטלטלה. נחכה רגע שהים יירגע.',
+    calm:'יופי, הים שקט. ממשיכים.',
+    island:'הסירה נוגעת בחול. הגענו! עכשיו לא צריך לעשות כלום. רק לשכב, ולהקשיב לגלים הקטנים.',
+    shell:G('על החוף מחכה לך הפתעה. נגלה אותה כשתפקח עיניים.','על החוף מחכה לך הפתעה. נגלה אותה כשתפקחי עיניים.','על החוף מחכה לכם הפתעה. נגלה אותה כשתפקחו עיניים.'),
+    wake:'עכשיו אפשר להזיז את האצבעות, ולפקוח עיניים לאט.'
+  };
+}
 const PH={place:'הנחת הסירה',calib:'מקשיב לים',sign:'נשימה גדולה',aware:'היכרות עם הים',voyage:'הפלגה לאי',island:'על האי',end:'סיום'};
-const SHELLS=[['#ff7a59','כתום שקיעה'],['#f6c6d0','ורוד פנינה'],['#9fd8cf','ירוק ים'],['#f3dcae','חול זהוב'],['#b9a7f2','סגול לילה'],['#7fc4ff','כחול גל']];
+const TREASURES=[
+  {k:'shell',c:'#ff7a59',n:'צדף בצבע כתום שקיעה'},{k:'shell',c:'#f6c6d0',n:'צדף בצבע ורוד'},{k:'shell',c:'#9fd8cf',n:'צדף בצבע ירוק ים'},
+  {k:'shell',c:'#b9a7f2',n:'צדף בצבע סגול לילה'},{k:'shell',c:'#7fc4ff',n:'צדף בצבע כחול גל'},
+  {k:'star',c:'#ff9a3c',n:'כוכב ים כתום'},{k:'star',c:'#ff6f91',n:'כוכב ים ורוד'},{k:'stone',c:'#9aa7a6',n:'אבן ים חלקה'}
+];
+const RARE=[{k:'pearl',c:'#f2ede3',n:'פנינה נדירה'},{k:'coin',c:'#e8b93c',n:'מטבע זהב של פיראטים'}];
 
 /* ---------- audio ---------- */
-let ac,master,oceanGain,noiseBuf;
+/* Ocean = two layers tuned for phone speakers: a "body" band (300 to 1200 Hz) and a "foam" hiss
+   whose brightness opens with each inhale, like a wave rising and breaking. */
+let ac,master,bodyGain,foamGain,foamFilter,noiseBuf,vol=1.3,duck=1;
 function initAudio(){
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
   if(ac){ac.resume();return}
   ac=new (window.AudioContext||window.webkitAudioContext)();
-  master=ac.createGain();master.gain.value=.9;master.connect(ac.destination);
-  const len=ac.sampleRate*4;noiseBuf=ac.createBuffer(1,len,ac.sampleRate);
-  const d=noiseBuf.getChannelData(0);let b=0;
-  for(let i=0;i<len;i++){b=(b+.02*(Math.random()*2-1))/1.02;d[i]=b*3.5}
-  const src=ac.createBufferSource();src.buffer=noiseBuf;src.loop=true;
-  const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=650;
-  oceanGain=ac.createGain();oceanGain.gain.value=0;
-  src.connect(lp).connect(oceanGain).connect(master);src.start();
+  const comp=ac.createDynamicsCompressor();comp.threshold.value=-20;comp.knee.value=12;comp.ratio.value=4;
+  master=ac.createGain();master.gain.value=vol;master.connect(comp).connect(ac.destination);
+  const len=ac.sampleRate*6;noiseBuf=ac.createBuffer(1,len,ac.sampleRate);
+  const d=noiseBuf.getChannelData(0);let b0=0,b1=0,b2=0;
+  for(let i=0;i<len;i++){const w=Math.random()*2-1;b0=.99765*b0+w*.099;b1=.963*b1+w*.2965;b2=.57*b2+w*1.0526;d[i]=(b0+b1+b2+w*.1848)*.22}
+  const mk=()=>{const s=ac.createBufferSource();s.buffer=noiseBuf;s.loop=true;s.start(0,Math.random()*5);return s};
+  const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=650;bp.Q.value=.6;
+  bodyGain=ac.createGain();bodyGain.gain.value=0;mk().connect(bp).connect(bodyGain).connect(master);
+  const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=900;
+  foamFilter=ac.createBiquadFilter();foamFilter.type='lowpass';foamFilter.frequency.value=1500;
+  foamGain=ac.createGain();foamGain.gain.value=0;mk().connect(hp).connect(foamFilter).connect(foamGain).connect(master);
 }
-function setOcean(v){if(oceanGain)oceanGain.gain.setTargetAtTime(v,ac.currentTime,.18)}
+function setVolume(){if(master)master.gain.setTargetAtTime(vol*duck,ac.currentTime,.25)}
+function setOcean(n,scale){
+  if(!bodyGain)return;const t=ac.currentTime;
+  bodyGain.gain.setTargetAtTime(scale*(.35+.55*n),t,.2);
+  foamGain.gain.setTargetAtTime(scale*(.08+.9*n*n),t,.2);
+  foamFilter.frequency.setTargetAtTime(1300+4200*n,t,.25);
+}
+function env(node,t,peak,a,d){node.gain.setValueAtTime(0,t);node.gain.linearRampToValueAtTime(peak,t+a);node.gain.exponentialRampToValueAtTime(.001,t+a+d)}
+function dolphin(){
+  const t0=ac.currentTime;
+  for(let i=0;i<7;i++){const t=t0+i*.07,s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noiseBuf;f.type='highpass';f.frequency.value=3500;env(g,t,.5,.003,.03);s.connect(f).connect(g).connect(master);s.start(t,Math.random()*5);s.stop(t+.05)}
+  const t=t0+.65,o=ac.createOscillator(),g=ac.createGain();o.type='sine';
+  o.frequency.setValueAtTime(1600,t);o.frequency.exponentialRampToValueAtTime(2700,t+.25);o.frequency.exponentialRampToValueAtTime(1500,t+.7);
+  env(g,t,.12,.05,.7);o.connect(g).connect(master);o.start(t);o.stop(t+.8);
+}
+function whale(){
+  const t=ac.currentTime,o=ac.createOscillator(),o2=ac.createOscillator(),lfo=ac.createOscillator(),lg=ac.createGain(),g=ac.createGain(),g2=ac.createGain();
+  o.type='sine';o2.type='triangle';o.frequency.setValueAtTime(330,t);o.frequency.linearRampToValueAtTime(420,t+1);o.frequency.linearRampToValueAtTime(260,t+2.6);
+  o2.frequency.setValueAtTime(660,t);o2.frequency.linearRampToValueAtTime(840,t+1);o2.frequency.linearRampToValueAtTime(520,t+2.6);
+  lfo.frequency.value=4.5;lg.gain.value=7;lfo.connect(lg);lg.connect(o.frequency);lg.connect(o2.frequency);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+.6);g.gain.linearRampToValueAtTime(0,t+2.8);g2.gain.value=.25;
+  o.connect(g);o2.connect(g2).connect(g);g.connect(master);[o,o2,lfo].forEach(x=>{x.start(t);x.stop(t+2.9)});
+}
+function bubbles(){
+  for(let i=0;i<6;i++){const t=ac.currentTime+i*.16+Math.random()*.08,o=ac.createOscillator(),g=ac.createGain();o.type='sine';
+    o.frequency.setValueAtTime(500+Math.random()*200,t);o.frequency.exponentialRampToValueAtTime(1300+Math.random()*300,t+.08);env(g,t,.14,.005,.09);o.connect(g).connect(master);o.start(t);o.stop(t+.12)}
+}
+function splashes(){
+  for(let i=0;i<3;i++){const t=ac.currentTime+i*.35+Math.random()*.1,s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
+    s.buffer=noiseBuf;f.type='bandpass';f.frequency.value=2200;f.Q.value=.8;env(g,t,.9,.01,.25);s.connect(f).connect(g).connect(master);s.start(t,Math.random()*5);s.stop(t+.3)}
+}
 function wind(){
   const t=ac.currentTime,src=ac.createBufferSource();src.buffer=noiseBuf;src.loop=true;
   const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.setValueAtTime(500,t);bp.frequency.linearRampToValueAtTime(1100,t+1.4);bp.frequency.linearRampToValueAtTime(600,t+3.6);bp.Q.value=.7;
@@ -174,7 +260,7 @@ function wind(){
 function gull(){
   [0,.55].forEach(off=>{const t=ac.currentTime+off,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';
     o.frequency.setValueAtTime(1700,t);o.frequency.exponentialRampToValueAtTime(1150,t+.38);
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.05);g.gain.exponentialRampToValueAtTime(.001,t+.42);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.1,t+.05);g.gain.exponentialRampToValueAtTime(.001,t+.42);
     o.connect(g).connect(master);o.start(t);o.stop(t+.45)});
 }
 function chime(notes){
@@ -198,9 +284,9 @@ function say(t){
   if(!(voiceOn&&heVoice))return sleep(1500+t.length*75);
   return new Promise(res=>{
     const u=new SpeechSynthesisUtterance(t);u.voice=heVoice;u.lang=heVoice.lang;u.rate=.8;u.pitch=1.05;
-    let done=false;const fin=()=>{if(done)return;done=true;speaking=false;if(master)master.gain.setTargetAtTime(.9,ac.currentTime,.3);res()};
+    let done=false;const fin=()=>{if(done)return;done=true;speaking=false;duck=1;setVolume();res()};
     u.onend=fin;u.onerror=fin;setTimeout(fin,4000+t.length*160);
-    speaking=true;if(master)master.gain.setTargetAtTime(.4,ac.currentTime,.2);
+    speaking=true;duck=.55;setVolume();
     speechSynthesis.speak(u);
   });
 }
@@ -280,11 +366,11 @@ function tick(){
   }
   const n=Math.max(0,Math.min(1,(curS-p10)/range));nS+=(n-nS)*(1-Math.exp(-dt/.25));
   if(running){
-    let lvl=.14;
-    if(phase==='aware'||phase==='voyage'||phase==='sign')lvl=moving?.05:.1+.55*nS;
-    else if(phase==='island')lvl=.06+.3*nS;
-    else if(phase==='end')lvl=.04;
-    setOcean(lvl);
+    const swell=.5+.5*Math.sin(t*2*Math.PI/7);
+    if(phase==='aware'||phase==='voyage'||phase==='sign'){if(moving)setOcean(.15,.6);else setOcean(nS,1)}
+    else if(phase==='island')setOcean(nS*.6,.7);
+    else if(phase==='end')setOcean(.1,.35);
+    else setOcean(swell*.6,.8);
     if(!$('testBox').hidden)drawTest(t);
   }
   requestAnimationFrame(tick);
@@ -349,8 +435,11 @@ async function run(first){
     const b=bq.shift();if(!b)continue;
     if(b.cyc>=T*.85){
       goodN++;fastN=0;wind();T=Math.min(maxT,T+.3);
-      if(goodN===3)setTimeout(gull,1200);
-      if(goodN<6&&!speaking)await say(L.good[goodN-1]);
+      let line='';
+      if(goodN===1)line=L.good1;
+      else if(goodN<=4){const e=encounters[goodN-2];setTimeout(e.snd,900);line=e.line}
+      else if(goodN===5){setTimeout(()=>chime([659,784]),900);line=L.sight}
+      if(line&&!speaking){await sleep(1200);await say(line)}
     }else{
       fastN++;
       if(fastN>=2&&now()-lastHint>15&&!speaking){lastHint=now();fastN=0;await say(L.fast)}
@@ -368,11 +457,13 @@ async function run(first){
 }
 
 function finish(v0){
-  running=false;setOcean(0);
+  running=false;setOcean(0,0);
   try{wake&&wake.release()}catch(e){}
-  const pick=SHELLS[Math.floor(Math.random()*SHELLS.length)];
-  let col=[];try{col=JSON.parse(localStorage.getItem('boatShells')||'[]');col.push(pick[0]);localStorage.setItem('boatShells',JSON.stringify(col))}catch(e){}
-  $('shellSvg').innerHTML=shellSvg(pick[0]);$('shellName').textContent='צדף בצבע '+pick[1]+'.';
+  const rare=Math.random()<.15,pool=rare?RARE:TREASURES,pick=pool[Math.floor(Math.random()*pool.length)];
+  let col=[];try{col=JSON.parse(localStorage.getItem('boatTreasures')||'[]');col.push({k:pick.k,c:pick.c});localStorage.setItem('boatTreasures',JSON.stringify(col))}catch(e){}
+  $('shellSvg').innerHTML=treasureSvg(pick);
+  $('endTitle').textContent=rare?'אוצר נדיר!':'אוצר חדש לאוסף';
+  $('shellName').textContent=(kid?kid+' ':'')+G(kid?'מצא':'מצאת',kid?'מצאה':'מצאת',kid?'מצאו':'מצאתם')+' '+pick.n+'.'+(col.length?' זו הפלגה מספר '+col.length+'.':'');
   const vb=log.filter(b=>b.phase==='voyage'),lastCyc=vb.slice(-3).map(b=>b.cyc);
   const avgLast=lastCyc.length?(lastCyc.reduce((a,b)=>a+b,0)/lastCyc.length):null;
   const rows=[['נשימות שזוהו',log.length],['נשימות איטיות שהזיזו את הסירה',goodN+' מתוך 6'],
@@ -380,8 +471,8 @@ function finish(v0){
     ['פעמים שהסירה נטלטלה',moves],['זמן ההפלגה',Math.round(now()-v0)+' שניות']];
   $('sum').innerHTML=rows.map(([a,b])=>'<tr><td>'+a+'</td><td>'+b+'</td></tr>').join('');
   $('tip').textContent=simMode?'זו הייתה הדמיה בלי חיישן. כדי לבדוק זיהוי אמיתי צריך לפתוח את הדף בטלפון בכתובת https.':
-    vb.length<5?'הזיהוי היה חלש. נסו שהילד ישכב בלי לזוז, הטלפון מונח מעט מעל הפופיק, ובפעם הבאה הפעילו מצב בדיקה כדי לראות את הגרף.':
-    goodN>=6?'הסירה הגיעה לאי בזכות נשימות איטיות. שווה לבדוק מחר אם מבקשים לעשות את זה שוב.':'הסירה הגיעה לאי לפי זמן. זה בסדר גמור: אין כישלון בהפלגה.';
+    vb.length<5?'הזיהוי היה חלש. כדאי שהילד ישכב בלי לזוז, עם הטלפון מעט מעל הפופיק. בפעם הבאה אפשר להפעיל מצב בדיקה ולראות את הגרף.':
+    goodN>=6?'הסירה הגיעה לאי בזכות נשימות איטיות. שווה לבדוק מחר אם מבקשים לעשות את זה שוב.':'הסירה הגיעה לאי כי הזמן נגמר, וזה בסדר גמור. בהפלגה אין כישלון.';
   renderShells();show('end');
 }
 function shellSvg(c){
@@ -389,15 +480,36 @@ function shellSvg(c){
     [24,37,50,63,76].map(x=>'<path d="M50 86 L'+x+' '+(x===50?14:x<50?30-(50-x)/3:30-(x-50)/3)+'" stroke="#00000033" stroke-width="2.2" fill="none"/>').join('')+
     '<path d="M38 88 h24 l-4 8 h-16 z" fill="'+c+'"/>';
 }
+function treasureSvg(o){
+  const c=o.c;
+  if(o.k==='star'){let pts=[];for(let i=0;i<10;i++){const r=i%2?18:44,a=Math.PI/5*i-Math.PI/2;pts.push((50+r*Math.cos(a)).toFixed(1)+','+(54+r*Math.sin(a)).toFixed(1))}
+    return '<polygon points="'+pts.join(' ')+'" fill="'+c+'" stroke="#00000022" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="54" r="5" fill="#00000022"/>'}
+  if(o.k==='stone')return '<ellipse cx="50" cy="58" rx="38" ry="26" fill="'+c+'"/><ellipse cx="38" cy="48" rx="12" ry="6" fill="#ffffff55"/>';
+  if(o.k==='pearl')return '<circle cx="50" cy="52" r="34" fill="'+c+'" stroke="#c9bfae" stroke-width="2"/><circle cx="38" cy="40" r="9" fill="#fff"/><circle cx="60" cy="64" r="16" fill="#e2d9ca" opacity=".6"/>';
+  if(o.k==='coin')return '<circle cx="50" cy="52" r="38" fill="'+c+'"/><circle cx="50" cy="52" r="29" fill="none" stroke="#b8861a" stroke-width="4"/><path d="M50 34 l5 11 12 1 -9 8 3 12 -11 -6 -11 6 3 -12 -9 -8 12 -1z" fill="#b8861a"/>';
+  return shellSvg(c);
+}
 function renderShells(){
-  let col=[];try{col=JSON.parse(localStorage.getItem('boatShells')||'[]')}catch(e){}
+  try{const old=JSON.parse(localStorage.getItem('boatShells')||'null');if(old&&old.length){const cur=JSON.parse(localStorage.getItem('boatTreasures')||'[]');localStorage.setItem('boatTreasures',JSON.stringify(old.map(c=>({k:'shell',c})).concat(cur)));localStorage.removeItem('boatShells')}}catch(e){}
+  let col=[];try{col=JSON.parse(localStorage.getItem('boatTreasures')||'[]')}catch(e){}
   $('shellBox').hidden=!col.length;
-  $('shells').innerHTML=col.slice(-40).map(c=>'<svg width="34" height="34" viewBox="0 0 100 100">'+shellSvg(c)+'</svg>').join('');
+  $('voyCount').textContent=col.length?'עד עכשיו: '+col.length+' הפלגות.':'';
+  $('shells').innerHTML=col.slice(-40).map(o=>'<svg width="36" height="36" viewBox="0 0 100 100">'+treasureSvg(o)+'</svg>').join('');
 }
 
+function readPrefs(){
+  kid=$('optName').value.trim().slice(0,20);form=(document.querySelector('input[name=form]:checked')||{}).value||'m';
+  vol=parseFloat($('optVol').value)||1.3;voiceOn=$('optVoice').checked;
+  try{localStorage.setItem('boatPrefs',JSON.stringify({kid,form,vol,voiceOn,test:$('optTest').checked}))}catch(e){}
+}
+function loadPrefs(){
+  try{const p=JSON.parse(localStorage.getItem('boatPrefs')||'null');if(!p)return;
+    $('optName').value=p.kid||'';const r=document.querySelector('input[name=form][value="'+p.form+'"]');if(r)r.checked=true;
+    if(p.vol)$('optVol').value=p.vol;$('optVoice').checked=p.voiceOn!==false;$('optTest').checked=!!p.test}catch(e){}
+}
 function start(){
-  voiceOn=$('optVoice').checked;$('testBox').hidden=!$('optTest').checked;
-  initAudio();
+  readPrefs();buildLines();$('testBox').hidden=!$('optTest').checked;
+  initAudio();setVolume();
   gf=gs=gRef=null;axis=null;sign=1;calibD=[];sHist=[];marks=[];log=[];bq=[];lastEvt=0;moving=false;lastMoveT=-99;
   simMode=false;simVal=0;$('simHint').hidden=true;goodN=0;fastN=0;moves=0;T=3.5;baseline=3.5;resetDetector();
   running=true;show('sess');setPhase('place');
@@ -406,7 +518,7 @@ function start(){
   lockScreen();
   run(first);
 }
-function stop(){running=false;try{speechSynthesis.cancel()}catch(e){}setOcean(0);try{wake&&wake.release()}catch(e){}renderShells();show('setup')}
+function stop(){running=false;try{speechSynthesis.cancel()}catch(e){}setOcean(0,0);try{wake&&wake.release()}catch(e){}renderShells();show('setup')}
 
 $('startBtn').addEventListener('click',start);
 $('againBtn').addEventListener('click',start);
@@ -416,7 +528,8 @@ const sess=$('sess');
 sess.addEventListener('pointerdown',e=>{if(e.target.id!=='stopBtn')simHold=true});
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>sess.addEventListener(ev,()=>simHold=false));
 if(!window.isSecureContext)$('secWarn').hidden=false;
-renderShells();
+loadPrefs();renderShells();
+$('optVol').addEventListener('input',()=>{vol=parseFloat($('optVol').value);setVolume()});
 }
 </script>
 </body>
